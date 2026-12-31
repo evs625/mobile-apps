@@ -13,6 +13,10 @@ A build-free repository for small, modern HTML applications that work on phones 
 
 ## Included applications
 
+- [Media Catalog](./apps/media-catalog/) — browse a private JSON catalog by scene, source, date or duration. Open a local file or use the [Drive setup guide](./apps/media-catalog/setup.html). Sign in through a regular browser or installed PWA. The optional device copy includes previews, metadata and public browser configuration. The service worker caches only the interface.
+
+  For catalog producers, run `python tools/media-catalog/preview.py VIDEO` in a private working directory with FFmpeg, ffprobe, Pillow and NumPy installed. Merge the JSON output with entry metadata matching `apps/media-catalog/catalog.js`. Never commit generated catalogs or previews.
+
 - [Calculator](./apps/calculator/) — responsive, keyboard-accessible, installable PWA with offline support.
 - [Classic Solitaire](./apps/solitaire/) — phone-first Klondike Solitaire with configurable draw/redeal/undo rules, drag or tap controls, scoring, local statistics, resume, and offline support.
 - [Particle System Lab](./apps/particle-system/) — configurable WebGL2 particle simulation with deterministic presets, persistent settings, and offline support.
