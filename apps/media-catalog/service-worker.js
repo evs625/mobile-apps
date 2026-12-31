@@ -1,4 +1,4 @@
-const prefix='mobile-media-shell-', cacheName=prefix+'v1';
+const prefix='mobile-media-shell-', cacheName=prefix+'v2';
 const files=['./','./index.html','./app.js','./catalog.js','./styles.css','./icon.svg','./icon-192.png','./icon-512.png','./manifest.webmanifest','./setup.html'];
 const urls=files.map(path=>new URL(path,self.registration.scope).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(urls))));
