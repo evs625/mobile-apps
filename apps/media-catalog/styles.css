@@ -1,0 +1,38 @@
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:light dark;--bg:#f1f4f2;--paper:white;--ink:#122326;--dim:#506362;--line:#d5dedb;--action:#006752;--mint:#8bf1cb;--bar:#121f22;font:16px/1.45 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1416;--paper:#172528;--ink:#f2f7f5;--dim:#b5c8c6;--line:#344749;--action:#86e9c0}}
+body,h1,h2,p{margin:0}body{padding-bottom:env(safe-area-inset-bottom)}
+header{background:var(--bar);color:white;padding-top:env(safe-area-inset-top)}
+main,.bar{max-width:1360px;margin:auto;padding:0 clamp(12px,3vw,34px)}
+.bar,.row,.check{display:flex;align-items:center;gap:8px}
+.bar{height:70px}h1{font-size:clamp(16px,4.7vw,23px);letter-spacing:-.04em;flex:1}
+h2{line-height:1.2;letter-spacing:-.035em}a{color:var(--action)}
+button,input,select{font:inherit;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);max-width:100%;min-width:0}
+button,select{cursor:pointer;font-weight:600;font-size:14px}button:hover,select:hover{border-color:var(--action)}
+:focus-visible{outline:3px solid #248acf;outline-offset:2px}
+.bar button{background:transparent;color:white;border-color:#465859}.bar #refresh{color:var(--mint)}
+.accent{background:var(--mint);color:#12352c;border-color:transparent}
+#intro{margin:8vh auto;padding:clamp(18px,5vw,46px);max-width:590px;background:var(--bar);border-radius:24px;color:white}
+#intro h2{font-size:clamp(27px,5vw,42px);margin-top:26px}
+#intro p{color:#c5d4d0;max-width:38ch;margin:14px 0 24px}#intro button{margin:0 4px 8px 0}
+.film{display:flex;gap:5px;transform:skewX(-8deg);margin-left:5px}
+.film i{width:14%;aspect-ratio:3/4;background:var(--mint);border-radius:6px}.film i:nth-child(2){opacity:.7}.film i:nth-child(3){opacity:.48}.film i:nth-child(4){opacity:.25}
+#status{margin-top:10px;font-size:13px;color:var(--dim)}
+#search{position:sticky;top:0;background:var(--bg);z-index:1;padding:12px 0 6px}
+.row{justify-content:space-between}input[type=search]{flex:1}#toggle[aria-expanded=true]{background:var(--bar);color:var(--mint)}
+#filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,46%),1fr));gap:8px;align-items:end;margin:10px 0}
+label{font-size:14px;font-weight:600;display:block}label input:not([type=checkbox]),label select{width:100%;display:block;font-size:16px;margin:4px 0;font-weight:400}
+#count,#search select[name=sort]{color:var(--dim);font-size:14px}#search select[name=sort]{background:transparent;border:0;padding-right:0}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:16px;padding-bottom:32px;align-items:start}
+article{border-radius:15px;border:1px solid var(--line);background:var(--paper);overflow:hidden;min-width:0}
+.preview{display:grid;position:relative;place-items:center;background:#12191c;min-height:110px;color:white;text-decoration:none}
+.preview img{display:block;width:100%;max-height:300px;object-fit:contain}
+.badge{position:absolute;right:7px;bottom:7px;color:#fff;background:#070d10df;padding:3px 8px;font-size:13px;font-weight:650;border-radius:6px}
+.copy{padding:12px 14px 0;overflow-wrap:anywhere}.copy h2{font-size:19px;margin-bottom:5px}
+.copy p,dialog p{color:var(--dim);font-size:14px}
+.info{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:13px;flex-wrap:wrap}
+.info a{margin-left:auto;display:flex;align-items:center;min-height:44px;font-weight:650;text-decoration:none}
+dialog{width:min(460px,96vw);max-height:93dvh;background:var(--paper);color:inherit;border:1px solid var(--line);border-radius:18px;padding:20px}
+dialog::backdrop{background:#03100f99}dialog p,dialog label,dialog .row{margin-bottom:12px}dialog p{margin-top:8px}#error{color:var(--action)}hr{border:0;border-top:1px solid var(--line)}#remember{width:21px;min-height:24px}
+@media(max-height:530px){#search{position:static}}
+@media(max-width:380px){.bar img{display:none}.bar button{padding:6px 8px}#filters{grid-template-columns:1fr}}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121f22"><meta name="referrer" content="strict-origin">
+<title>Media Catalog</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg">
+<link rel="stylesheet" href="./styles.css"><script type="module" src="./app.js"></script>
+</head><body>
+<header><div class="bar"><img alt="" src="./icon.svg" width="38" height="38"><h1>Media Catalog</h1>
+<button id="refresh" hidden>Sync</button><button id="options" aria-label="Catalog settings" title="Catalog settings">Settings</button></div></header>
+<main>
+<p role="status" id="status"></p>
+<section id="intro" hidden>
+<div class="film" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<h2>Find a clip by sight.</h2>
+<p>Open your private catalog to browse four frames from each video. Tap a preview to play it in Drive.</p>
+<button class="accent" id="connect">Connect Google Drive</button><button id="local">Open JSON file</button>
+</section>
+<section id="library" hidden>
+<form id="search">
+<div class="row"><input type="search" aria-label="Search catalog" name="q" placeholder="Search scenes, tags, dates or IDs…" autocomplete="off">
+<button type="button" id="toggle" aria-controls="filters" aria-expanded="false">Filters</button></div>
+<div id="filters" hidden>
+<label>Platform<select name="source"><option value="">All sources</option></select></label>
+<label>Duration<select name="duration"><option value="">Any length</option><option value="short">Under 30s</option><option value="medium">30s to under 2 min</option><option value="long">2 min or more</option><option value="other">Stills &amp; records</option></select></label>
+<label>From<input name="from" type="date"></label>
+<label>Through<input name="until" type="date"></label>
+<button type="reset">Clear all</button></div>
+<div class="row"><span id="count" aria-live="polite"></span><select name="sort" aria-label="Sort by"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="longest">Longest first</option><option value="title">Title A–Z</option></select></div>
+</form>
+<div id="grid"></div><p id="empty" hidden>No matches. <button id="reset">Clear filters</button></p>
+</section>
+</main>
+<dialog id="settings" aria-labelledby="stitle">
+<div class="row"><h2 id="stitle">Catalog settings</h2><button id="close">Close</button></div>
+<button id="open">Open JSON file</button>
+<p>Open a downloaded copy or connect to Google Drive for updates. Only select your catalog JSON.</p>
+<form id="setup">
+<label>Web client ID<input required name="client" placeholder="…apps.googleusercontent.com" autocomplete="off" pattern="[0-9A-Za-z\-]+\.apps\.googleusercontent\.com"></label>
+<label>Project number<input required name="project" inputmode="numeric" pattern="[0-9]+"></label>
+<label>Restricted Picker API key<input required type="password" name="key" autocomplete="off" pattern="AIza[A-Za-z0-9_\-]+"></label>
+<p>Use browser credentials only. Never enter a client secret. <a href="./setup.html" target="_blank" rel="noopener">Setup guide ↗</a></p>
+<button class="accent" id="choose">Choose in Drive</button>
+</form>
+<p role="alert" id="error"></p>
+<hr><label class="check"><input type="checkbox" id="remember">Keep catalog on this device</label>
+<p>Enables offline browsing. Other pages on this same web origin and people using this browser profile could access saved previews. Google tokens stay in memory.</p>
+<button id="forget">Disconnect &amp; clear local data</button>
+</dialog>
+<input type="file" id="file" hidden accept=".json,application/json">
+</body></html>
